@@ -6,6 +6,7 @@ Personal Claude Code skills.
 
 - `codex-complex`: multi-perspective Codex workflow for complex or ambiguous tasks.
 - `sonnet-check`: one independent Sonnet review of finished work, with the main model deciding what to fix.
+- `study-set-creation`: builds an interactive HTML study page from uploaded theory PDFs (written in Spanish).
 
 Copy a folder into `~/.claude/skills/` to use it.
 
