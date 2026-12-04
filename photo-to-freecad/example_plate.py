@@ -1,0 +1,10 @@
+# Exemple verificat: placa 40x30x5 amb forat Ø8 i espiga hexagonal, tot lligat a Params.
+import os; exec(open(os.path.expanduser('~/.claude/skills/photo-to-freecad/lib.py')).read())
+new_doc("Demo", [("plate_w",40,"amplada X"),("plate_l",30,"llarg Y"),("plate_t",5,"gruix (ESTIMAT)"),("hole_d",8,"forat"),("hex_d",12,"cap hexagonal")])
+b = body("Placa")
+s = sk_at(b, "XY", 0, "SkPlaca"); rect(s, 0, 0, 40, 30, "pl"); doc.recompute()
+bind(s, "pl_w", "plate_w"); bind(s, "pl_h", "plate_l"); doc.getObject("PadPlaca") or pad(b, s, 5, "PadPlaca"); doc.getObject("PadPlaca").setExpression("Length", "Params.plate_t")
+h = sk_at(b, "XY", 5, "SkForat"); circ(h, 20, 15, 8, "fo"); doc.recompute(); bind(h, "fo_d", "hole_d")
+pocket(b, h, "PocketForat", through=True)
+g = sk_at(b, "XY", 5, "SkCap"); hexa(g, 8, 8, 12, "hx"); doc.recompute(); bind(g, "hx_d", "hex_d"); pad(b, g, 4, "PadCap")
+doc.recompute(); report()
