@@ -1,5 +1,5 @@
 import FreeCAD as App, Import, Part, os
-doc=App.ActiveDocument; L="/RUTA/LLIURAMENT"
+doc=App.ActiveDocument; L="@@OUT@@"
 doc.recompute(); doc.saveAs(L+"/articulacio.FCStd")
 links=[o for o in doc.Assemblatge.Group if o.TypeId=="App::Link"]
 Import.export(links, L+"/articulacio.step")

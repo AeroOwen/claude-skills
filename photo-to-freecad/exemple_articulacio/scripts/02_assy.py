@@ -8,14 +8,15 @@ def mk(bodyname,label,pl=Placement()):
     b=doc.getObject(bodyname); l=doc.addObject("App::Link","L_"+label); l.LinkedObject=b; l.Placement=pl; l.Label=label
     asm.addObject(l); links[label]=l; b.Visibility=False; return l
 mk("Placa","Placa"); mk("BasePosterior","BasePosterior")
-for i,(x,y) in enumerate([(13.6,20.6),(-13.6,20.6),(13.6,-20.6),(-13.6,-20.6)]):
-    mk("CargolAncoratge","Cargol_%d"%(i+1)); links["Cargol_%d"%(i+1)].Placement=Placement(V(x-13.6,y-20.6,0),Rotation())
-for n in ["Vermell","Brac","PassadorX","VolanderaX","TuercaX","PassadorY","VolanderaY","TuercaY"]: mk(n,n)
+for i,(x,y) in enumerate([(14.0,21.0),(-14.0,21.0),(14.0,-21.0),(-14.0,-21.0)]):
+    mk("CargolAncoratge","Cargol_%d"%(i+1)); links["Cargol_%d"%(i+1)].Placement=Placement(V(x-14.0,y-21.0,0),Rotation())
+for n in ["Vermell","Brac","PassadorX","EspigaX","VolanderaX","TuercaX","PassadorY","VolanderaY","TuercaY"]: mk(n,n)
+mk("PassadorAletes","PassadorAletesX"); mk("PassadorAletes","PassadorAletesY",Placement(V(27.6,24.2,0),Rotation()))
 doc.recompute()
 def ground(label):
     j=jg.newObject("App::FeaturePython","G_"+label)
     JointObject.GroundedJoint(j,links[label]); JointObject.ViewProviderGroundedJoint(j.ViewObject) if hasattr(JointObject,"ViewProviderGroundedJoint") else None
-for k in ["Placa","BasePosterior","Cargol_1","Cargol_2","Cargol_3","Cargol_4","PassadorX","VolanderaX","TuercaX"]: ground(k)
+for k in ["Placa","BasePosterior","Cargol_1","Cargol_2","Cargol_3","Cargol_4","Vermell","PassadorX","EspigaX","VolanderaX","TuercaX","PassadorY","VolanderaY","TuercaY","PassadorAletesX","PassadorAletesY"]: ground(k)
 def circ_edge(label, cen, r, axis):
     sh=links[label].Shape
     for i,e in enumerate(sh.Edges):
@@ -41,21 +42,9 @@ def try_offsets(j,movers,d):
             doc.recompute(); asm.solve()
             if ok(movers): return (dz,ang)
     return None
-# --- J_X: Vermell (taladre X, cara x=7) <-> PassadorX (extrem eix x=-18)
-eV=circ_edge("Vermell",(7,0,14),4.2,(1,0,0)); eP=circ_edge("PassadorX",(-18,0,14),4,(1,0,0))
-JX=joint("J_Passador_X",1,"Vermell",eV,"PassadorX",eP,25)
-print("JX",try_offsets(JX,["Vermell"],25.0))
-# --- Passador Y i els seus elements, fixos al Vermell
-def fixed(name,la,ea,lb,eb,d):
-    j=joint(name,0,la,ea,lb,eb,d)
-    r=try_offsets(j,[lb],d); print(name,r); return j
-eVy=circ_edge("Vermell",(0,10.9,30),4.2,(0,1,0))
-fixed("F_PassadorY","Vermell",eVy,"PassadorY",circ_edge("PassadorY",(0,20,30),4,(0,1,0)),9.1)
-fixed("F_VolanderaY","Vermell",eVy,"VolanderaY",circ_edge("VolanderaY",(0,14.6,30),4.2,(0,1,0)),3.7)
-fixed("F_TuercaY","Vermell",eVy,"TuercaY",circ_edge("TuercaY",(0,16.1,30),4,(0,1,0)),5.2)
 # --- J_Y: Brac (taladre galta y=11.4) <-> PassadorY (extrem y=20)
-eB=circ_edge("Brac",(0,11.4,30),4.2,(0,1,0))
-JY=joint("J_Passador_Y",1,"Brac",eB,"PassadorY",circ_edge("PassadorY",(0,20,30),4,(0,1,0)),8.6)
-print("JY",try_offsets(JY,["Brac"],8.6))
+eB=circ_edge("Brac",(0,11.4,18),4.2,(0,1,0))
+JY=joint("J_Passador_Y",1,"Brac",eB,"PassadorY",circ_edge("PassadorY",(0,28.7,18),4,(0,1,0)),17.3)
+print("JY",try_offsets(JY,["Brac"],17.3))
 doc.recompute(); print("solve",asm.solve())
 for n,l in links.items(): print(n, l.Placement)
