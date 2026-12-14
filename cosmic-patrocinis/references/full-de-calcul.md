@@ -48,7 +48,8 @@
 ## Altres pestanyes
 
 - **Requeriments:** `ID` (R01, R02… sempre amb 2 dígits) · `Nom` · `Tipus` (Espècie/Diners/Servei) · `Quantitat` · `Valor estimat (€)` · `Descripcio_ca` · `Descripcio_es` · `Descripcio_en`.
-- **Plantilles:** `Clau` · `Idioma` · `Assumpte` · `Cos` · `Seguiment1` · `Seguiment2`. Els placeholders van entre `{{…}}`: qualsevol capçalera d'Empreses, i a més `salutacio`, `llista_requeriments`, `remitent_nom`, `remitent_carrec`, `remitent_telefon`.
+- **Plantilles:** `Clau` · `Idioma` · `Assumpte` · `Cos` · `Seguiment1` · `Seguiment2`. Els placeholders van entre `{{…}}`: qualsevol capçalera d'Empreses, i a més `salutacio`, `llista_requeriments`, `remitent_nom`, `remitent_carrec`, `remitent_telefon` i `signatura_gmail`.
+- **`{{signatura_gmail}}`** posa la signatura que la persona que envia té configurada a Gmail (Configuració → General → Signatura), amb el logo i el format. Si no en té, posa nom, càrrec · Cosmic Research i telèfon de la pestanya Equip. Si una plantilla la fa servir, treu-ne les línies de signatura escrites a mà, o sortirà dues vegades.
 - **Equip:** `Email` · `Nom` · `Càrrec` · `Telèfon`.
 - **Config:** `MIDA_LOT` (40 per clic), `DIES_SEGUIMENT_1` (5), `DIES_SEGUIMENT_2` (7), `OBJECTIU_EMPRESES_PER_REQ` (50), i els límits diaris: `LIMIT_SETMANA_1` (40), `LIMIT_SETMANA_2` (120).
 - **Resum:** són fórmules. No hi escriguis.

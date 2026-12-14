@@ -16,6 +16,7 @@
  *   Equip          → Email | Nom | Càrrec | Telèfon
  *   Config         → Clau | Valor
  *   Log            → registre de cada enviament
+ * {{signatura_gmail}} → signatura del compte de Gmail o de la pestanya Equip.
  */
 
 // ───────────────────────── Constants ─────────────────────────
@@ -439,6 +440,30 @@ function carregarRemitent_() {
   return { nom: r['Nom'], carrec: r['Càrrec'], telefon: r['Telèfon'], email: jo };
 }
 
+let SIGNATURA_GMAIL_CACHE = null;
+function signaturaGmail_(remitent) {
+  if (SIGNATURA_GMAIL_CACHE !== null) return SIGNATURA_GMAIL_CACHE;
+  let signatura = '';
+  try {
+    const adreces = Gmail.Users.Settings.SendAs.list('me').sendAs || [];
+    const jo = jo_();
+    const adreca = adreces.find(a => String(a.sendAsEmail).toLowerCase() === jo)
+      || adreces.find(a => a.isDefault) || adreces.find(a => a.isPrimary);
+    signatura = (adreca?.signature || '').replace(/[\r\n]/g, '');
+  } catch (e) {
+    console.warn(`No s'ha pogut llegir la signatura de Gmail: ${e.message}`);
+  }
+  if (!signatura.trim()) {
+    console.warn('Signatura de Gmail buida: faig servir la de la pestanya Equip.');
+    const telefon = String(remitent.telefon ?? '').trim();
+    signatura = `${escapeHtml_(remitent.nom ?? '')}<br>${escapeHtml_(remitent.carrec ?? '')} · Cosmic Research`;
+    if (telefon) signatura += `<br>${escapeHtml_(telefon)}`;
+    signatura = signatura.replace(/[\r\n]/g, '');
+  }
+  SIGNATURA_GMAIL_CACHE = signatura;
+  return signatura;
+}
+
 function construirVariables_(r, plantilla, reqs, remitent) {
   const idioma = String(plantilla['Idioma'] || 'es').toLowerCase();
   const ids = String(r['Requeriments'] || '').split(/[,;\s]+/).map(s => s.trim()).filter(Boolean);
@@ -464,6 +489,10 @@ function construirVariables_(r, plantilla, reqs, remitent) {
     remitent_telefon: remitent.telefon,
     remitent_email: remitent.email,
   });
+  const marcaSignatura = /\{\{\s*signatura_gmail\s*\}\}/;
+  if (marcaSignatura.test(plantilla['Cos']) || marcaSignatura.test(plantilla['Assumpte'])) {
+    vars.signatura_gmail = signaturaGmail_(remitent);
+  }
   return vars;
 }
 
@@ -472,7 +501,7 @@ function omplir_(text, vars) {
   const out = String(text || '').replace(/\{\{\s*([^}]+?)\s*\}\}/g, (m, k) => {
     if (!(k in vars)) throw new Error(`Placeholder desconegut: {{${k}}}`);
     const v = vars[k];
-    if (k === 'llista_requeriments') return v;
+    if (k === 'llista_requeriments' || k === 'signatura_gmail') return v;
     return escapeHtml_(v instanceof Date ? v.toLocaleDateString() : String(v ?? ''));
   });
   return out.replace(/\n/g, '<br>').replace(/<br>(<ul>)/g, '$1').replace(/(<\/ul>)<br>/g, '$1');
@@ -482,6 +511,7 @@ function omplir_(text, vars) {
 function omplirText_(text, vars) {
   return String(text || '').replace(/\{\{\s*([^}]+?)\s*\}\}/g, (m, k) => {
     if (!(k in vars)) throw new Error(`Placeholder desconegut: {{${k}}}`);
+    if (k === 'signatura_gmail') return htmlToText_(vars[k]);
     return String(vars[k] ?? '');
   }).replace(/[\r\n]+/g, ' ').trim();
 }
