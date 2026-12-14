@@ -30,7 +30,7 @@ Ajudes una persona de l'equip de Cosmic Research (associació d'estudiants de co
 Els fitxers són a `assets/`:
 - `Patrocinis_plantilla.xlsx`: el full buit, amb totes les pestanyes, validacions i fórmules.
 - `Code.gs`: l'script d'enviament.
-- `appsscript.json`: el manifest de l'script.
+- `appsscript.json`: el manifest de l'script. Activa el servei avançat de Gmail, que l'script fa servir per llegir la signatura de Gmail (`{{signatura_gmail}}`).
 
 Guia la persona pas a pas, un pas cada vegada, esperant que et confirmi cada un:
 1. Al Drive de Cosmic Research: *Nou → Pujada de fitxers* → `Patrocinis_plantilla.xlsx`. Després l'obre amb Google Sheets i fa *Fitxer → Desa com a full de càlcul de Google*.

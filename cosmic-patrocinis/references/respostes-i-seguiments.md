@@ -29,7 +29,7 @@ No hi afegeixis contingut nou que no sigui a la plantilla. Com a màxim pots fer
 - `reply` amb `messageId` = l'ID de l'**últim missatge que vam enviar nosaltres** dins del fil (obtingut amb `get_thread`);
 - `to` = l'adreça del destinatari del correu original, copiada de `toRecipients`;
 - `body` amb el text pla, o `htmlBody` si hi ha llista;
-- `includeSignature: false`, perquè la signatura ja és a la plantilla.
+- `includeSignature`: `true` si la plantilla del seguiment conté `{{signatura_gmail}}` (treu el placeholder del text i deixa que Gmail hi posi la signatura); `false` si la signatura ja està escrita a la plantilla.
 
 **6. Registre.** Després de cada enviament que surti bé:
 - Estat → `Seguiment 1` o `Seguiment 2`;
@@ -59,7 +59,7 @@ Si un enviament falla, no canviïs l'estat d'aquella fila. Explica l'error i con
 **4. Redacció.** Unes regles per a cada resposta:
 - Llarg: màxim 120 paraules, excepte si l'empresa fa preguntes detallades.
 - Idioma: el de l'empresa. To: proper i professional.
-- Signatura: `{{remitent_nom}} · {{remitent_carrec}} · Cosmic Research` i el telèfon, tot de la pestanya Equip.
+- Signatura: envia amb `includeSignature: true` perquè surti la signatura de Gmail. Només si la persona no té signatura a Gmail, escriu-la a mà: nom · càrrec · Cosmic Research i el telèfon, de la pestanya Equip.
 - Les xifres, quantitats, especificacions i contrapartides **només poden sortir dels documents adjunts o del Sheet**. Si l'empresa pregunta una cosa que no hi és, respon que ho consultes amb l'equip, i escriu `ESCALAR: <pregunta>` a Notes.
 
 **5. Aprovació.** Mostra cada resposta així:
