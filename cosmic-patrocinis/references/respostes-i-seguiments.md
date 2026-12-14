@@ -1,6 +1,6 @@
 # Seguiments i respostes amb Gmail
 
-Eines del connector de Gmail que fas servir aquí: `get_thread`, `reply`, `search_threads` i `create_draft`. Totes les adreces s'han de copiar de `get_thread`.
+Eines del connector de Gmail que fas servir aquí: `get_thread`, `reply`, `search_threads` i `create_draft`. Sempre amb `includeSignature: true`: la signatura la posa Gmail. Totes les adreces s'han de copiar de `get_thread`.
 
 ## Seguiments
 
@@ -29,7 +29,7 @@ No hi afegeixis contingut nou que no sigui a la plantilla. Com a màxim pots fer
 - `reply` amb `messageId` = l'ID de l'**últim missatge que vam enviar nosaltres** dins del fil (obtingut amb `get_thread`);
 - `to` = l'adreça del destinatari del correu original, copiada de `toRecipients`;
 - `body` amb el text pla, o `htmlBody` si hi ha llista;
-- `includeSignature`: `true` si la plantilla del seguiment conté `{{signatura_gmail}}` (treu el placeholder del text i deixa que Gmail hi posi la signatura); `false` si la signatura ja està escrita a la plantilla.
+- `includeSignature: true`. Si la plantilla té `{{signatura_gmail}}`, esborra'l del text.
 
 **6. Registre.** Després de cada enviament que surti bé:
 - Estat → `Seguiment 1` o `Seguiment 2`;
@@ -38,9 +38,18 @@ No hi afegeixis contingut nou que no sigui a la plantilla. Com a màxim pots fer
 
 Si un enviament falla, no canviïs l'estat d'aquella fila. Explica l'error i continua amb la següent.
 
+## Detectar respostes i rebots
+
+Fes-ho a l'inici de les tasques 4 i 5. Per a cada fila teva en estat `Enviat`, `Seguiment 1`, `Seguiment 2` o `En conversa`, crida `get_thread(Thread ID, messageFormat: METADATA_ONLY)`:
+- missatge de `mailer-daemon` o `postmaster` (rebot) → Estat `Rebot`, i a Notes el motiu si surt;
+- missatge humà de l'empresa posterior al nostre últim → Estat `Resposta`;
+- resposta automàtica ("fora de l'oficina") → no canviïs res.
+
+Els rebots sovint arriben en un fil a part: busca també `search_threads` amb `from:mailer-daemon newer_than:30d` i creua l'adreça rebotada amb la columna `Email`. Fes-ho en blocs de 25 files per no allargar la conversa.
+
 ## Respostes
 
-**1. Selecció.** Agafa les teves files en estat `Resposta`, i també les `En conversa` on l'últim missatge del fil sigui de l'empresa. Si la persona no ha fet clic a *Actualitzar respostes*, pots buscar tu mateix amb `search_threads`: `in:inbox newer_than:14d -from:me "Cosmic Research"`. Després creua els resultats amb el Sheet pel domini.
+**1. Selecció.** Agafa les teves files en estat `Resposta`, i també les `En conversa` on l'últim missatge del fil sigui de l'empresa.
 
 **2. Lectura.** Fes `get_thread(Thread ID)` en format PLAIN_TEXT i llegeix el fil sencer.
 
@@ -59,7 +68,7 @@ Si un enviament falla, no canviïs l'estat d'aquella fila. Explica l'error i con
 **4. Redacció.** Unes regles per a cada resposta:
 - Llarg: màxim 120 paraules, excepte si l'empresa fa preguntes detallades.
 - Idioma: el de l'empresa. To: proper i professional.
-- Signatura: envia amb `includeSignature: true` perquè surti la signatura de Gmail. Només si la persona no té signatura a Gmail, escriu-la a mà: nom · càrrec · Cosmic Research i el telèfon, de la pestanya Equip.
+- Signatura: envia amb `includeSignature: true` perquè surti la signatura de Gmail. Només si la persona no té signatura a Gmail, acaba amb el seu nom i "Cosmic Research".
 - Les xifres, quantitats, especificacions i contrapartides **només poden sortir dels documents adjunts o del Sheet**. Si l'empresa pregunta una cosa que no hi és, respon que ho consultes amb l'equip, i escriu `ESCALAR: <pregunta>` a Notes.
 
 **5. Aprovació.** Mostra cada resposta així:
