@@ -8,7 +8,7 @@ Personal Claude Code skills.
 - `sonnet-check`: one independent Sonnet review of finished work, with the main model deciding what to fix.
 - `photo-to-freecad`: rebuild a part in FreeCAD (parametric, assembly, STEP, TechDraw) from photos and dimensions; needs FreeCAD 1.x with the CADPilot MCP server.
 - `study-set-creation`: builds an interactive HTML study page from uploaded theory PDFs (written in Spanish).
-- `cosmic-patrocinis`: runs a team sponsorship email campaign from a shared Google Sheet: an Apps Script mail merge sends the batches (with a daily warm-up limit, duplicate-domain and bounce/opt-out protection) and Claude handles follow-ups and replies through the Gmail and Sheets connectors, always with approval before sending (written in Catalan; `assets/` has the script and the Sheet template).
+- `cosmic-patrocinis`: runs a team sponsorship email campaign from a shared Google Sheet. Claude does all the sending through each member's own Gmail and Sheets connectors, with their Gmail signature: first emails (with a daily warm-up limit and duplicate-domain checks), follow-ups, bounce and reply detection, and replies, always with approval before each batch. Members need nothing but the two connectors (written in Catalan; `assets/` has the empty Sheet template).
 
 Copy a folder into `~/.claude/skills/` to use it.
 
