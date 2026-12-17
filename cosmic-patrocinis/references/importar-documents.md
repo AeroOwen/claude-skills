@@ -30,7 +30,7 @@ La persona adjuntarà fins a 4 documents. Poden estar en qualsevol format (PDF, 
 3. **Descarta** les adreces `noreply@`, les que tenen més d'una adreça a la mateixa cel·la, i les empreses sense email. Aquestes últimes es poden quedar amb Tipus email = `Formulari` si hi ha un formulari de contacte (l'URL va a Font).
 4. **Assigna els IDs** continuant la numeració que ja hi ha (`E0001`, `E0002`…).
 5. **No cal repartir-les:** deixa `Responsable` buit i cada persona n'agafa de lliures quan prepara un lot. Si el coordinador vol repartir-les igualment, fes-ho entre les persones de la pestanya Equip **per sector**, perquè cada persona porti uns sectors i aprengui el to adequat. Equilibra el nombre de files per persona (±10%). Si el document ja porta una persona assignada a cada empresa, respecta-la.
-6. Posa `Plantilla` segons l'idioma: `default` per a Espanya i Llatinoamèrica, `ca` si l'empresa és catalana i petita/local (en cas de dubte, `default`), i `en` per a la resta.
+6. Posa `Plantilla` segons l'idioma: `default` per a Espanya i Llatinoamèrica, `ca` si l'empresa és catalana i petita/local (en cas de dubte, `default`), i `en` per a la resta. Si el requeriment és de propulsió, fes servir la variant del motor: `motor`, `motor_ca` o `motor_en`.
 7. `Encaix`:
    - **A**: l'empresa fabrica o distribueix exactament el que necessitem, o ja ha patrocinat equips universitaris.
    - **B**: sector relacionat.

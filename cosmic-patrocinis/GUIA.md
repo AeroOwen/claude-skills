@@ -13,7 +13,7 @@ Claude sap qui sou pel vostre Gmail: no cal que li digueu el nom ni l'email.
 
 ## 2. Abans del primer enviament (el coordinador, un cop)
 
-Les plantilles (pestanya Plantilles) ja estan escrites, a partir dels correus d'exemple d'en Joel Tomas: presentació, fites, projectes Suni i Fitzroy i contrapartides. Si alguna dada canvia (nombre de coets, dates), actualitzeu-la al Sheet o demaneu-ho a Claude.
+Les plantilles (pestanya Plantilles) ja estan escrites, a partir del document "Plantilla Correos" de l'equip. N'hi ha dos models: el del **coet** (claus `default`, `ca`, `en`: aviònica, segment aeri, logística, simulacions) i el del **motor** (claus `motor`, `motor_ca`, `motor_en`: propulsió). Claude tria el model a la columna `Plantilla` de cada empresa. Si alguna dada canvia (nombre de coets, dates), actualitzeu-la al Sheet o demaneu-ho a Claude.
 
 ## 3. Què demanar a Claude
 
