@@ -18,7 +18,7 @@
 | L | Tipus email | importació | `Genèric` / `Personal` / `Formulari` |
 | M | Font | importació | URL d'on s'ha tret el contacte |
 | N | Responsable | Claude (tasca 2) | Email @cosmicresearch.org de la persona. Buit = lliure: qualsevol persona la pot agafar |
-| O | Plantilla | importació | Buit = `default` (castellà). També `ca`, `en` o variants de sector |
+| O | Plantilla | importació | Buit = `default` (model coet, castellà). També `ca`, `en` (coet) i `motor`, `motor_ca`, `motor_en` (model motor, per a propulsió) |
 | P | Línia personalitzada | **Claude (tasca 2)** | 1-2 frases |
 | Q | Estat | Claude | Veure els estats més avall |
 | R | Data enviament | **Claude (tasca 3)** | `AAAA-MM-DD` |

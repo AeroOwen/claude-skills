@@ -19,7 +19,7 @@ Les files del lot són les que ja has preparat a la tasca 2: `Responsable` = tu,
 
 ## 3. Escriure cada correu
 
-Tria la plantilla per la columna `Plantilla`: `ca`, `en`, o qualsevol altra clau que existeixi a Plantilles. Si està buida o la clau no existeix, fes servir `default`.
+Tria la plantilla per la columna `Plantilla`: `ca`, `en`, `motor`, `motor_ca`, `motor_en`, o qualsevol altra clau que existeixi a Plantilles. Si està buida o la clau no existeix, fes servir `default`.
 
 Omple els placeholders:
 - qualsevol capçalera d'Empreses (`{{Empresa}}`, `{{Línia personalitzada}}`…) amb el valor de la fila;
