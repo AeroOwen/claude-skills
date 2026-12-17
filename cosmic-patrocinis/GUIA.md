@@ -13,7 +13,7 @@ Claude sap qui sou pel vostre Gmail: no cal que li digueu el nom ni l'email.
 
 ## 2. Abans del primer enviament (el coordinador, un cop)
 
-Les plantilles (pestanya Plantilles) encara tenen fragments entre claudàtors: `[PRESENTACIÓ…]`, `[CONTRAPARTIDES…]`, `[ENLLAÇ DOSSIER]`. Claude no envia res fins que estiguin escrits. Podeu omplir-los al Sheet o enganxar-li el text a Claude.
+Les plantilles (pestanya Plantilles) ja estan escrites, a partir dels correus d'exemple d'en Joel Tomas: presentació, fites, projectes Suni i Fitzroy i contrapartides. Si alguna dada canvia (nombre de coets, dates), actualitzeu-la al Sheet o demaneu-ho a Claude.
 
 ## 3. Què demanar a Claude
 

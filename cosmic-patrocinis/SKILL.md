@@ -39,6 +39,7 @@ Abans d'escriure, mostra un resum del que afegiràs (quantes files a cada pestan
 3. Per a cada fila:
    - busca a la web de l'empresa què fa: productes, projectes, notícies recents, RSC, i si ja ha patrocinat altres equips universitaris;
    - escriu **1-2 frases (màxim 40 paraules)** a `Línia personalitzada`, en l'idioma de la plantilla de la fila (buida o `default` = castellà, `ca`, `en`). Ha de dir per què *aquesta* empresa encaixa amb *els seus* requeriments: cita un producte, un projecte o un fet concret;
+   - la plantilla ja presenta Cosmic, les fites i els projectes Suni i Fitzroy, i la llista de requeriments s'hi afegeix sola: la línia és l'única part que lliga *aquesta* empresa amb *aquest* requeriment. Exemples: "Sabemos que el adhesivo DP490 de 3M se usa en uniones estructurales aeroespaciales, justo lo que necesitamos para el fuselaje de Suni." o, si Notes diu que ja ens havia ajudat, "En 2024 Compoxi ya colaboró con nuestro cohete Lucid, y nos encantaría repetir." Si el requeriment és econòmic, parla dels valors o del programa de patrocini de l'empresa;
    - prohibit: afalacs genèrics ("empresa líder del sector"), dades inventades, i mencionar coses que no has verificat;
    - si no trobes informació fiable, deixa la línia buida i escriu `sense info` a Notes. Si veus que l'empresa no té res a veure amb el requeriment, posa-la a `Descartat` amb el motiu a Notes.
 
