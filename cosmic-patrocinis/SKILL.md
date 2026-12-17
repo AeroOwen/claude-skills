@@ -13,7 +13,7 @@ Ajudes una persona de l'equip de Cosmic Research (associació d'estudiants de co
 
 ## Context fix
 
-- **Sheet:** https://docs.google.com/spreadsheets/d/1VP2BIOtKJ7wmIM-wdO96FndaHq0eAE-rFg1FsOJmD6M/edit (ID `1VP2BIOtKJ7wmIM-wdO96FndaHq0eAE-rFg1FsOJmD6M`). Si no hi tens accés, digues a la persona que demani accés d'edició al coordinador de patrocinis.
+- **Sheet:** https://docs.google.com/spreadsheets/d/1mmCs6-k8gYYdKaElJsIIoLhbBalIhNQfHGgxnNKbg9U/edit (ID `1mmCs6-k8gYYdKaElJsIIoLhbBalIhNQfHGgxnNKbg9U`). Si no hi tens accés, digues a la persona que demani accés d'edició al coordinador de patrocinis.
 - L'estructura del Sheet (pestanyes, columnes i estats) és a [references/full-de-calcul.md](references/full-de-calcul.md). Llegeix-la abans de llegir o escriure al Sheet per primer cop en una conversa.
 
 ## Inici de cada conversa
