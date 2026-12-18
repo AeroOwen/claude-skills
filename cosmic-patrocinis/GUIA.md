@@ -5,7 +5,7 @@ Claude ho fa tot: prepara els correus, els envia des del vostre Gmail @cosmicres
 ## 1. Posar-s'hi (cada persona, 3 min)
 
 1. Obriu amb el compte @cosmicresearch.org el Sheet [Patrocinis Cosmic Research](https://docs.google.com/spreadsheets/d/1mmCs6-k8gYYdKaElJsIIoLhbBalIhNQfHGgxnNKbg9U/edit) (carpeta *Administració i marketing → Dept Sponsors → Claudia*; tothom de Cosmic el pot editar).
-2. A claude.ai: *Settings → Capabilities → Skills → Upload skill* → `cosmic-patrocinis.zip`.
+2. A claude.ai: *Plugins* a la barra lateral (claude.ai/plugins) → *Add* → *Upload plugin*. Si encara surt *Customize*: *Customize → Skills* (claude.ai/customize/skills) → *+* → *Create skill* → *Upload a skill*. Cal tenir activat *Settings → Capabilities → Code execution and file creation* → `cosmic-patrocinis.zip`.
 3. A *Settings → Connectors*, activeu **Gmail** i **Google Sheets** amb el compte @cosmicresearch.org.
 4. Configureu la signatura a Gmail (*Configuració → Mostra tota la configuració → General → Signatura*). Claude l'afegeix a tots els correus.
 
